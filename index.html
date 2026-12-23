@@ -40,14 +40,9 @@ title: Archive
         </div>
 
         <a href="{{ item.url | relative_url }}" class="window-image" aria-label="{{ item.title }}">
-          {% if item.image %}
-         {% if item.image %}
-        {% assign img_loading = "lazy" %}
-        {% if forloop.index0 < 6 %}{% assign img_loading = "eager" %}{% endif %}
-        <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="{{ img_loading }}" decoding="async">
-      {% endif %}
-      {% endif %}
-          {% endif %}
+       {% if item.image %}
+　　　　  <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="{% if forloop.index0 < 6 %}eager{% else %}lazy{% endif %}" decoding="async">
+　　　　{% endif %}
         </a>
 
         {% if item.caption %}
